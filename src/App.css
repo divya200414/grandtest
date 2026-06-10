@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Animated gradient background */
+  background: linear-gradient(-45deg, #6366f1, #a855f7, #06b6d4, #22c55e);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+/* Background animation */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* APP WRAPPER */
+.app {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* GLASS CARD */
+.todo-container {
+  width: 100%;
+  max-width: 650px;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border-radius: 20px;
+  padding: 35px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
+  transition: transform 0.3s ease;
+}
+
+.todo-container:hover {
+  transform: translateY(-4px);
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* FORM */
+.todo-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+/* INPUT */
+.todo-form input {
+  flex: 1;
+  padding: 14px 16px;
+
+  border: none;
+  border-radius: 12px;
+  outline: none;
+
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+
+  color: black;   /* ✅ FIXED: text color */
+
+  transition: all 0.3s ease;
+}
+
+/* Placeholder color */
+.todo-form input::placeholder {
+  color: #666;
+}
+
+/* Focus effect */
+.todo-form input:focus {
+  background: white;
+  transform: scale(1.02);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+/* BUTTON */
+.todo-form button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.todo-form button:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* LIST */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ITEM */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 16px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+
+  border-left: 6px solid #6366f1;
+
+  transition: all 0.3s ease;
+}
+
+.todo-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.todo-item span {
+  font-size: 16px;
+  color: #222;
+  word-break: break-word;
+}
+
+/* COMPLETED */
+.completed {
+  text-decoration: line-through;
+  opacity: 0.5;
+  color: #555;
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.complete-btn,
+.delete-btn {
+  border: none;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.complete-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.complete-btn:hover,
+.delete-btn:hover {
+  transform: scale(1.08);
+}
+
+/* EMPTY STATE */
+.empty-text {
+  text-align: center;
+  color: white;
+  font-size: 18px;
+  opacity: 0.8;
+  padding: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .todo-form button {
+    width: 100%;
+  }
+
+  .todo-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 26px;
+  }
+
+  .todo-container {
+    padding: 20px;
+  }
+}
